@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>Bienvenue sur ton application Symfony !</h1>
+    
+    {% if app.user %}
+        <div class="alert alert-success mt-4">
+            <h4>✅ Tu es connecté !</h4>
+            <p><strong>Utilisateur :</strong> {{ app.user.userIdentifier }}</p>
+            <p><strong>Rôles :</strong> {{ app.user.roles|join(', ') }}</p>
+            
+            <a href="{{ path('app_logout') }}" class="btn btn-danger mt-3">
+                Se déconnecter
+            </a>
+        </div>
+    {% else %}
+        <div class="alert alert-warning mt-4">
+            <h4>⚠️ Tu n'es pas connecté</h4>
+            <p>Connecte-toi pour accéder à l'application.</p>
+            
+            <a href="{{ path('app_login') }}" class="btn btn-primary">
+                Se connecter
+            </a>
+        </div>
+    {% endif %}
+    
+    <div class="mt-5">
+        <h3>Instructions de test :</h3>
+        <ul>
+            <li>Utilisateur : <code>admin</code> / Mot de passe : <code>password123</code></li>
+            <li>Utilisateur : <code>user</code> / Mot de passe : <code>password123</code></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
